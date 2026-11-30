@@ -11,8 +11,8 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(",");
 
-export const useDialogAccessibility = (isOpen: boolean, onClose?: () => void) => {
-  const dialogRef = useRef<HTMLElement | null>(null);
+export const useDialogAccessibility = <T extends HTMLElement = HTMLElement>(isOpen: boolean, onClose?: () => void) => {
+  const dialogRef = useRef<T | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 

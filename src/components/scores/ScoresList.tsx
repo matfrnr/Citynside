@@ -59,7 +59,7 @@ export const ScoresList: React.FC<ScoresListProps> = ({
   );
   const [showProfileInfo, setShowProfileInfo] = useState(false);
   const [showProfileOptions, setShowProfileOptions] = useState(false);
-  const methodologyDialogRef = useDialogAccessibility(showProfileInfo, () => setShowProfileInfo(false));
+  const methodologyDialogRef = useDialogAccessibility<HTMLDivElement>(showProfileInfo, () => setShowProfileInfo(false));
   const [scoreProfile, setScoreProfile] = useState<string | null>(defaultScoreProfile === "none" ? null : defaultScoreProfile);
   const scoreProfiles: { id: string; label: string; weights: Record<string, number> }[] = [
     { id: "family", label: "Famille", weights: { ecoles: 3.5, sante: 2.5, espaces_verts: 2., tranquillite: 1, loisirs: 0.5, commerces: 0.5, transports: 0, pmr: 0 } },

@@ -48,7 +48,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
   const [forgotBusy, setForgotBusy] = useState(false);
   const [forgotSuccess, setForgotSuccess] = useState(false);
   const [forgotError, setForgotError] = useState("");
-  const forgotDialogRef = useDialogAccessibility(showForgotModal, () => setShowForgotModal(false));
+  const forgotDialogRef = useDialogAccessibility<HTMLDivElement>(showForgotModal, () => setShowForgotModal(false));
 
   const updateField = (field: keyof AuthFields, value: string) => {
     setFields((current) => ({ ...current, [field]: value }));

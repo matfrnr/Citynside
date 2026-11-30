@@ -437,14 +437,15 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
           min-width: 0;
         }
 
-        /* Icône loupe en vert de la charte */
+        /* Loupe claire, sans pastille, pour rester lisible sur la barre sombre */
         .search-icon {
           display: block;
-          width: 24px;
-          height: 24px;
-          padding: 4px;
-          border-radius: 50%;
-          background: var(--color-green);
+          width: 21px;
+          height: 21px;
+          padding: 0;
+          object-fit: contain;
+          filter: brightness(0) invert(1);
+          opacity: 0.9;
           flex-shrink: 0;
         }
 
@@ -527,7 +528,7 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
           .search-input-left { flex: 1 1 100%; width: 100%; }
           .search-input { min-width: 0; font-size: .78rem; text-overflow: ellipsis; }
           .btn-analyser { flex: 1 1 100%; width: 100%; min-height: 40px; justify-content: center; gap: 5px; padding: 8px 12px; font-size: .78rem; }
-          .search-icon { width: 22px; height: 22px; padding: 3px; }
+          .search-icon { width: 20px; height: 20px; }
         }
 
         .spin-icon {

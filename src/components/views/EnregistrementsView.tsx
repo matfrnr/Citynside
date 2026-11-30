@@ -37,9 +37,9 @@ export const EnregistrementsView: React.FC<EnregistrementsViewProps> = ({
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameName, setRenameName] = useState('');
   const [clearAllOpen, setClearAllOpen] = useState(false);
-  const deleteDialogRef = useDialogAccessibility(Boolean(deleteConfirmId), () => setDeleteConfirmId(null));
-  const clearAllDialogRef = useDialogAccessibility(clearAllOpen, () => setClearAllOpen(false));
-  const renameDialogRef = useDialogAccessibility(Boolean(renameId), () => setRenameId(null));
+  const deleteDialogRef = useDialogAccessibility<HTMLDivElement>(Boolean(deleteConfirmId), () => setDeleteConfirmId(null));
+  const clearAllDialogRef = useDialogAccessibility<HTMLDivElement>(clearAllOpen, () => setClearAllOpen(false));
+  const renameDialogRef = useDialogAccessibility<HTMLDivElement>(Boolean(renameId), () => setRenameId(null));
 
   const sourceAnalyses = activeTab === 'favorites'
     ? analyses.filter((item) => item.isFavorite)
