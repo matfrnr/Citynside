@@ -146,7 +146,7 @@ export const ReleaseNotesModal: React.FC<ReleaseNotesModalProps> = ({ userId }) 
         .release-modal-close { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--color-border, #e1e9e2); border-radius: 50%; background: #fff; color: #52665b; cursor: pointer; }
         .release-modal-icon { width: 50px; height: 50px; display: grid; place-items: center; border: 1px solid rgba(53, 108, 75, .12); border-radius: 16px; background: linear-gradient(145deg, #e2f1e3, #f1f7ee); color: #285c43; box-shadow: 0 5px 14px rgba(40, 92, 67, .08); }
         .release-modal-eyebrow { display: flex; align-items: center; gap: 8px; margin: 20px 0 8px; color: #548162; font-size: .72rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
-        .release-modal h2 { margin: 0; color: #193832; font-size: 1.65rem; line-height: 1.2; }
+        .release-modal h2 { margin: 0; color: #153a3d; font-size: 1.65rem; line-height: 1.2; }
         .release-modal-intro { margin: 10px 0 22px; color: #64736b; font-size: .92rem; line-height: 1.5; }
         .release-modal-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
         .release-modal-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 11px; align-items: start; padding: 12px 13px; border: 1px solid #e8eee8; border-radius: 14px; background: rgba(255, 255, 255, .82); box-shadow: 0 2px 7px rgba(27, 57, 43, .025); }
@@ -156,7 +156,7 @@ export const ReleaseNotesModal: React.FC<ReleaseNotesModalProps> = ({ userId }) 
         .release-modal-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 18px; border-top: 1px solid #edf0ed; }
         .release-dismiss-button, .release-later-button { min-height: 42px; padding: 0 17px; border-radius: 999px; font: inherit; font-size: .85rem; font-weight: 650; cursor: pointer; }
         .release-dismiss-button { border: 1px solid #dce5dd; background: #fff; color: #53655a; }
-        .release-later-button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #193832; background: #193832; color: #fff; }
+        .release-later-button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #153a3d; background: #153a3d; color: #fff; }
         .release-dismiss-button:disabled, .release-later-button:disabled { opacity: .65; cursor: wait; }
         .release-dismiss-error { margin: 12px 0 0; color: #a12d27; font-size: .78rem; line-height: 1.45; }
         @media (max-width: 520px) {

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Search, MapPin, ArrowRight, X, Loader2, LocateFixed, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { X, Loader2, LocateFixed, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { searchAddress, reverseGeocode, getApproximateLocationByIp } from '../../services/banApi';
 import type { AddressResult } from '../../types';
 
@@ -273,7 +273,7 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
     <div className="search-bar-container" ref={containerRef}>
       <div className="search-pill-wrapper">
         <div className="search-input-left">
-          <Search size={20} className="search-icon" />
+          <img src="/brand/icons/loupe.svg" className="search-icon" alt="" />
           <input
             ref={inputRef}
             type="text"
@@ -338,7 +338,7 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
           ) : (
             <>
               <span>Analyser</span>
-              <ArrowRight size={17} strokeWidth={2.4} />
+              <img className="search-action-arrow" src="/brand/icons/fleche.svg" alt="" />
             </>
           )}
         </button>
@@ -383,7 +383,7 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
                 onMouseEnter={() => setActiveSuggestion(index)}
               >
                 <div className="item-pin-wrap">
-                  <MapPin size={16} />
+                  <img className="suggestion-brand-icon" src="/brand/icons/pin.svg" alt="" />
                 </div>
                 <div className="item-content">
                   <span className="item-title">{item.name}</span>
@@ -398,7 +398,7 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
       )}
 
       <style>{`
-        /* SearchBar — Charte Citynside V1 */
+        /* SearchBar — Charte Citynside V2 */
         .search-bar-container {
           position: relative;
           width: 100%;
@@ -406,7 +406,7 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
           margin: 0 auto;
         }
 
-        /* Fond #153a3d (couleur principale charte V1) */
+        /* Fond #153a3d (couleur principale charte V2) */
         .search-pill-wrapper {
           display: flex;
           align-items: center;
@@ -414,14 +414,14 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
           border-radius: var(--radius-full);
           padding: 6px 6px 6px 22px;
           box-shadow: 0 10px 32px rgba(21, 58, 61, 0.25);
-          border: 1px solid rgba(157, 197, 153, 0.18);
+          border: 1px solid rgba(167, 195, 153, 0.18);
           transition: var(--transition-fast);
           min-height: 56px;
         }
 
         .search-pill-wrapper:focus-within {
           box-shadow: 0 12px 36px rgba(21, 58, 61, 0.32);
-          border-color: rgba(157, 197, 153, 0.45);
+          border-color: rgba(167, 195, 153, 0.45);
         }
 
         .search-input-left {
@@ -434,9 +434,17 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
 
         /* Icône loupe en vert de la charte */
         .search-icon {
-          color: var(--color-green);
+          display: block;
+          width: 24px;
+          height: 24px;
+          padding: 4px;
+          border-radius: 50%;
+          background: var(--color-green);
           flex-shrink: 0;
         }
+
+        .search-action-arrow { display: block; width: 16px; height: 16px; object-fit: contain; }
+        .suggestion-brand-icon { display: block; width: 16px; height: 16px; object-fit: contain; }
 
         .search-input {
           font-family: var(--font-family-body);
@@ -475,7 +483,7 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
           cursor: not-allowed;
         }
 
-        /* Bouton Analyser — Jaune #f1e850 (accent fort charte V1) */
+        /* Bouton Analyser — Jaune #f1e850 (accent fort charte V2) */
         .btn-analyser {
           display: flex;
           align-items: center;
@@ -514,7 +522,7 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
           .search-input-left { flex: 1 1 100%; width: 100%; }
           .search-input { min-width: 0; font-size: .78rem; text-overflow: ellipsis; }
           .btn-analyser { flex: 1 1 100%; width: 100%; min-height: 40px; justify-content: center; gap: 5px; padding: 8px 12px; font-size: .78rem; }
-          .search-icon { width: 17px; height: 17px; }
+          .search-icon { width: 22px; height: 22px; padding: 3px; }
         }
 
         .spin-icon {

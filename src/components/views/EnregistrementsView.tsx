@@ -282,7 +282,7 @@ export const EnregistrementsView: React.FC<EnregistrementsViewProps> = ({
       )}
 
       <style>{`
-        /* EnregistrementsView — Charte Citynside V1 */
+        /* EnregistrementsView — Charte Citynside V2 */
         .enregistrements-container {
           max-width: 960px;
           margin: 0 auto;
@@ -372,7 +372,7 @@ export const EnregistrementsView: React.FC<EnregistrementsViewProps> = ({
           transition: var(--transition-fast);
         }
 
-        /* Filtre actif en vert #9dc599 */
+        /* Filtre actif en vert #a7c399 */
         .filter-btn.active {
           background: var(--color-green);
           color: var(--color-primary-dark);

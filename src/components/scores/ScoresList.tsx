@@ -548,7 +548,7 @@ export const ScoresList: React.FC<ScoresListProps> = ({
       )}
 
       <style>{`
-        /* ScoresList — Charte Citynside V1 */
+        /* ScoresList — Charte Citynside V2 */
         .card-score-factors-summary {
           display: flex;
           align-items: center;
@@ -844,7 +844,7 @@ export const ScoresList: React.FC<ScoresListProps> = ({
           transition: var(--transition-fast);
         }
 
-        /* Pill actif en vert #9dc599 */
+        /* Pill actif en vert #a7c399 */
         .filter-pill.active, .filter-pill:hover {
           background: var(--color-green);
           color: var(--color-primary-dark);

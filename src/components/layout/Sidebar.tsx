@@ -1,15 +1,5 @@
-import {
-  Bell,
-  BriefcaseBusiness,
-  Star,
-  Home,
-  Map,
-  PanelLeftClose,
-  PanelLeftOpen,
-  GitCompareArrows,
-  History,
-  SlidersHorizontal,
-} from "lucide-react";
+import { Star, SlidersHorizontal } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import type { AppView } from "../../types";
 import { ProfileAvatar } from "../profile/ProfileAvatar";
@@ -111,18 +101,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
     .join("")
     .toUpperCase() || "AG";
 
-  const navItems = [
-    { id: "home" as AppView, label: "Home", icon: Home },
-    { id: "new-analysis" as AppView, label: "Carte", icon: Map },
-    { id: "client-dossiers" as AppView, label: "Dossiers clients", icon: BriefcaseBusiness },
+  const navItems: Array<{ id: AppView; label: string; icon?: LucideIcon; iconAsset?: string; badge?: number }> = [
+    { id: "home", label: "Home", iconAsset: "/brand/icons/home.svg" },
+    { id: "new-analysis", label: "Carte", iconAsset: "/brand/icons/map.svg" },
+    { id: "client-dossiers", label: "Dossiers clients", iconAsset: "/brand/icons/dossier.svg" },
     {
-      id: "enregistrements" as AppView,
+      id: "enregistrements",
       label: "Historique",
-      icon: History,
+      iconAsset: "/brand/icons/historique.svg",
     },
-    { id: "favoris" as AppView, label: "Favoris", icon: Star, badge: favoritesCount },
-    { id: "comparison" as AppView, label: "Comparer", icon: GitCompareArrows },
-    { id: "personalisation" as AppView, label: "Personnalisation", icon: SlidersHorizontal },
+    { id: "favoris", label: "Favoris", icon: Star, iconAsset: "/brand/icons/pin.svg", badge: favoritesCount },
+    { id: "comparison", label: "Comparer", iconAsset: "/brand/icons/comparer.svg" },
+    { id: "personalisation", label: "Personnalisation", icon: SlidersHorizontal },
   ];
 
   return (
@@ -143,7 +133,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="brand-logo-img brand-symbol"
             />
             <img
-              src="/logo_texte.svg"
+              src="/brand/logos/horizontal.svg"
               alt="Citynside"
               className="brand-logo-img brand-lockup"
             />
@@ -170,11 +160,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           aria-label={isCollapsed ? "Agrandir le menu" : "Réduire le menu"}
         >
           <span className={`toggle-icon-wrap ${isCollapsed ? "is-collapsed" : ""}`}>
-            {isCollapsed ? (
-              <PanelLeftOpen size={18} strokeWidth={2.2} />
-            ) : (
-              <PanelLeftClose size={18} strokeWidth={2.2} />
-            )}
+            <img
+              className={`sidebar-toggle-image ${isCollapsed ? "" : "is-reversed"}`}
+              src={isCollapsed ? "/brand/icons/menu-burger.svg" : "/brand/icons/fleche.svg"}
+              alt=""
+            />
           </span>
         </button>
 
@@ -221,11 +211,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               aria-current={isActive ? "page" : undefined}
             >
               <div className="nav-icon-wrapper">
-                <IconComponent
-                  className="nav-icon"
-                  size={20}
-                  strokeWidth={isActive ? 2.3 : 1.8}
-                />
+                {item.iconAsset ? (
+                  <img className="nav-icon-image" src={item.iconAsset} alt="" />
+                ) : IconComponent ? (
+                  <IconComponent
+                    className="nav-icon"
+                    size={20}
+                    strokeWidth={isActive ? 2.3 : 1.8}
+                  />
+                ) : null}
                 {Boolean(isCollapsed && typeof item.badge === "number" && item.badge > 0) && (
                   <span className="badge-dot-compact">
                     {item.badge! > 99 ? "99+" : item.badge}
@@ -274,7 +268,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           aria-current={currentView === "notifications" ? "page" : undefined}
           title="Notifications"
         >
-          <Bell size={20} strokeWidth={currentView === "notifications" ? 2.3 : 1.8} />
+          <img className="nav-icon-image" src="/brand/icons/notif.svg" alt="" />
           {showNotificationCount && importantNotificationsCount > 0 && currentView !== "notifications" && (
             <span className="notifications-badge">
               {importantNotificationsCount > 99 ? "99+" : importantNotificationsCount}
@@ -285,7 +279,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       <style>{`
         /* ===================================================
-           SIDEBAR — Charte Citynside V1 (Menu Repliant)
+           SIDEBAR — Charte Citynside V2 (Menu Repliant)
            =================================================== */
         .cyt-sidebar {
           width: 252px;
@@ -412,7 +406,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           background: linear-gradient(135deg, #f4faf3 0%, #ebf5ea 100%);
           border-color: var(--color-green);
           color: var(--color-primary-dark);
-          box-shadow: 0 3px 10px rgba(157, 197, 153, 0.35), 0 1px 2px rgba(21, 58, 61, 0.05);
+          box-shadow: 0 3px 10px rgba(167, 195, 153, 0.35), 0 1px 2px rgba(21, 58, 61, 0.05);
           transform: translateY(-1px);
         }
 
@@ -440,7 +434,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         .cyt-sidebar.is-collapsed .sidebar-collapse-toggle:hover {
           background: linear-gradient(135deg, #f0f8ef 0%, #e4f2e2 100%);
           border-color: var(--color-green);
-          box-shadow: 0 4px 14px rgba(157, 197, 153, 0.42), 0 1px 3px rgba(21, 58, 61, 0.06);
+          box-shadow: 0 4px 14px rgba(167, 195, 153, 0.42), 0 1px 3px rgba(21, 58, 61, 0.06);
         }
 
         /* Séparateur subtil entre logo et toggle en mode replié */
@@ -459,6 +453,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
+        .sidebar-toggle-image { display: block; width: 18px; height: 18px; object-fit: contain; }
+        .sidebar-toggle-image.is-reversed { transform: rotate(180deg); }
+
         .sidebar-collapse-toggle:hover .toggle-icon-wrap {
           transform: translateX(-1.5px);
         }
@@ -476,7 +473,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           gap: 7px;
           padding: 6px 10px;
           background: #153a3d;
-          border: 1px solid rgba(157, 197, 153, 0.35);
+          border: 1px solid rgba(167, 195, 153, 0.35);
           border-radius: 7px;
           box-shadow: 0 6px 20px rgba(14, 35, 37, 0.28), 0 1px 4px rgba(0, 0, 0, 0.12);
           color: #ffffff;
@@ -579,10 +576,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         }
 
         .sidebar-nav-btn.active {
-          background-color: var(--color-primary);
-          color: #ffffff;
+          background-color: var(--color-green-light);
+          color: var(--color-primary);
           font-weight: 700;
-          box-shadow: 0 4px 14px rgba(21, 58, 61, 0.28);
+          box-shadow: none;
         }
 
         .nav-icon-wrapper {
@@ -594,6 +591,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
         }
 
         .nav-icon {
+          flex-shrink: 0;
+        }
+
+        .nav-icon-image {
+          display: block;
+          width: 20px;
+          height: 20px;
+          object-fit: contain;
           flex-shrink: 0;
         }
 
@@ -700,7 +705,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         }
 
         .sidebar-notifications:hover { background: var(--color-green-subtle); color: var(--color-primary); }
-        .sidebar-notifications.active { background: var(--color-primary); color: #fff; }
+        .sidebar-notifications.active { background: var(--color-green-light); color: var(--color-primary); }
 
         .notifications-badge {
           position: absolute;

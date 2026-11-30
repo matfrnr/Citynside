@@ -606,7 +606,7 @@ export const NewAnalysisView: React.FC<NewAnalysisViewProps> = ({
       )}
 
       <style>{`
-        /* NewAnalysisView — Charte Citynside V1 */
+        /* NewAnalysisView — Charte Citynside V2 */
         .new-analysis-container {
           max-width: 1280px;
           margin: 0 auto;

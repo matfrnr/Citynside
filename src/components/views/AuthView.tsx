@@ -639,8 +639,8 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
           align-items: center;
           gap: 6px;
           padding: 4px 10px;
-          background: rgba(157, 197, 153, 0.18);
-          border: 1px solid rgba(157, 197, 153, 0.45);
+          background: rgba(167, 195, 153, 0.18);
+          border: 1px solid rgba(167, 195, 153, 0.45);
           border-radius: 9999px;
           color: #215e2e;
           font-size: 0.68rem;
@@ -911,16 +911,16 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
 
         .auth-demo-btn:hover {
           background: #eff7ee;
-          border-color: #9dc599;
+          border-color: #a7c399;
           transform: translateY(-1px);
-          box-shadow: 0 4px 12px rgba(157, 197, 153, 0.15);
+          box-shadow: 0 4px 12px rgba(167, 195, 153, 0.15);
         }
 
         .auth-demo-icon {
           width: 34px;
           height: 34px;
           border-radius: 8px;
-          background: #9dc599;
+          background: #a7c399;
           color: #102e30;
           display: flex;
           align-items: center;
@@ -1023,7 +1023,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
           position: relative;
           background-color: #0e2624;
           background-image:
-            radial-gradient(ellipse at 85% 15%, rgba(157, 197, 153, 0.22), transparent 50%),
+            radial-gradient(ellipse at 85% 15%, rgba(167, 195, 153, 0.22), transparent 50%),
             radial-gradient(ellipse at 20% 80%, rgba(241, 232, 80, 0.12), transparent 45%),
             linear-gradient(155deg, rgba(14, 38, 36, 0.92) 0%, rgba(21, 58, 61, 0.94) 100%),
             url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80');
@@ -1057,7 +1057,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
         .auth-mesh-glow-1 {
           width: 380px;
           height: 380px;
-          background: rgba(157, 197, 153, 0.25);
+          background: rgba(167, 195, 153, 0.25);
           top: 10%;
           right: -10%;
         }
@@ -1139,7 +1139,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
           height: 36px;
           border-radius: 10px;
           background: #153a3d;
-          color: #9dc599;
+          color: #a7c399;
           display: flex;
           align-items: center;
           justify-content: center;

@@ -26,7 +26,7 @@ html, body {
 }
 
 /* ===================================================
-   TYPOGRAPHIE — Charte Citynside V1
+   TYPOGRAPHIE — Charte Citynside V2
    Fira Sans pour titres, Poppins pour corps
    =================================================== */
 h1, h2, h3, h4, h5, h6 {
@@ -58,7 +58,7 @@ input, textarea {
   outline: none;
 }
 
-/* Scrollbar personnalisé — couleurs V1 */
+/* Scrollbar personnalisé — couleurs V2 */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -75,7 +75,7 @@ input, textarea {
 }
 
 /* ===================================================
-   CARTES — Citynside V1
+   CARTES — Citynside V2
    =================================================== */
 .cyt-card {
   background: var(--color-bg-card);
@@ -91,13 +91,13 @@ input, textarea {
 }
 
 /* ===================================================
-   BOUTONS — Charte Citynside V1
+   BOUTONS — Charte Citynside V2
    CTA principal : JAUNE #f1e850 (accent fort)
-   Secondaire    : VERT #9dc599
+   Secondaire    : VERT #a7c399
    Outline       : bordure verte
    =================================================== */
 
-/* Bouton CTA principal — Jaune (accent fort, charte V1) */
+/* Bouton CTA principal — Jaune (accent fort, charte V2) */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -127,7 +127,7 @@ input, textarea {
   box-shadow: none;
 }
 
-/* Bouton secondaire — Vert #9dc599 */
+/* Bouton secondaire — Vert #a7c399 */
 .btn-green {
   display: inline-flex;
   align-items: center;
@@ -183,7 +183,7 @@ input, textarea {
 }
 
 /* ===================================================
-   RANGE SLIDER — Citynside V1
+   RANGE SLIDER — Citynside V2
    Thumb : bleu-vert foncé #153a3d
    Track : vert clair
    =================================================== */

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244.69 244.69">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-width: 20.15px;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        fill: none;
+        stroke: #283d3f;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-2 {
+        stroke-width: 20.31px;
+      }
+
+      .cls-3 {
+        stroke-width: 24.37px;
+      }
+    </style>
+  </defs>
+  <g id="Calque_1-2" data-name="Calque 1">
+    <g>
+      <g>
+        <path class="cls-3" d="M64.36,28.66c16.84-10.45,36.71-16.48,57.98-16.48,60.84,0,110.16,49.32,110.16,110.16s-49.32,110.16-110.16,110.16S12.18,183.18,12.18,122.34"/>
+        <g>
+          <line class="cls-2" x1="70.73" y1="59.86" x2="32.42" y2="62.95"/>
+          <line class="cls-2" x1="29.34" y1="24.79" x2="32.42" y2="62.95"/>
+        </g>
+      </g>
+      <g>
+        <line class="cls-1" x1="110.19" y1="119.18" x2="163.6" y2="159.07"/>
+        <line class="cls-1" x1="135.95" y1="93.22" x2="110.43" y2="119.15"/>
+      </g>
+    </g>
+  </g>
+</svg>

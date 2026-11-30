@@ -6,14 +6,14 @@ import { DEFAULT_QUICK_ACCESS, fetchHomeQuickAccess, getLocalHomeQuickAccess, sa
 import { supabase } from '../../services/supabase';
 
 const MAX_RECENT = 3;
-const QUICK_ACCESS_OPTIONS: { id: QuickAccessId; label: string; description: string; icon: LucideIcon; iconClass: string; view?: AppView }[] = [
-  { id: 'new-analysis', label: 'Nouvelle analyse', description: 'Lancer une recherche de quartier', icon: Map, iconClass: 'quick-icon--map' },
-  { id: 'history', label: 'Historique', description: 'Retrouver les dernières analyses', icon: History, iconClass: 'quick-icon--fav', view: 'enregistrements' },
-  { id: 'favorites', label: 'Favoris', description: 'Accéder aux analyses étoilées', icon: Star, iconClass: 'quick-icon--fav', view: 'favoris' },
-  { id: 'comparison', label: 'Comparer', description: 'Mettre deux quartiers côte à côte', icon: GitCompareArrows, iconClass: 'quick-icon--map', view: 'comparison' },
-  { id: 'notifications', label: 'Notifications', description: 'Voir les dernières notifications', icon: Bell, iconClass: 'quick-icon--notif', view: 'notifications' },
-  { id: 'profile', label: 'Mon profil', description: 'Gérer vos informations personnelles', icon: FileText, iconClass: 'quick-icon--profile', view: 'profile' },
-  { id: 'client-dossiers', label: 'Dossiers clients', description: 'Retrouver les projets et besoins de vos clients', icon: BriefcaseBusiness, iconClass: 'quick-icon--profile', view: 'client-dossiers' },
+const QUICK_ACCESS_OPTIONS: { id: QuickAccessId; label: string; description: string; icon: LucideIcon; iconAsset?: string; iconClass: string; view?: AppView }[] = [
+  { id: 'new-analysis', label: 'Nouvelle analyse', description: 'Lancer une recherche de quartier', icon: Map, iconAsset: '/brand/icons/map.svg', iconClass: 'quick-icon--map' },
+  { id: 'history', label: 'Historique', description: 'Retrouver les dernières analyses', icon: History, iconAsset: '/brand/icons/historique.svg', iconClass: 'quick-icon--fav', view: 'enregistrements' },
+  { id: 'favorites', label: 'Favoris', description: 'Accéder aux analyses étoilées', icon: Star, iconAsset: '/brand/icons/pin.svg', iconClass: 'quick-icon--fav', view: 'favoris' },
+  { id: 'comparison', label: 'Comparer', description: 'Mettre deux quartiers côte à côte', icon: GitCompareArrows, iconAsset: '/brand/icons/comparer.svg', iconClass: 'quick-icon--map', view: 'comparison' },
+  { id: 'notifications', label: 'Notifications', description: 'Voir les dernières notifications', icon: Bell, iconAsset: '/brand/icons/notif.svg', iconClass: 'quick-icon--notif', view: 'notifications' },
+  { id: 'profile', label: 'Mon profil', description: 'Gérer vos informations personnelles', icon: FileText, iconAsset: '/brand/icons/profil.svg', iconClass: 'quick-icon--profile', view: 'profile' },
+  { id: 'client-dossiers', label: 'Dossiers clients', description: 'Retrouver les projets et besoins de vos clients', icon: BriefcaseBusiness, iconAsset: '/brand/icons/dossier.svg', iconClass: 'quick-icon--profile', view: 'client-dossiers' },
   { id: 'personalisation', label: 'Personnalisation', description: 'Adapter les préférences de votre espace', icon: SlidersHorizontal, iconClass: 'quick-icon--map', view: 'personalisation' },
 ];
 
@@ -118,9 +118,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </p>
         </div>
         <button className="hero-cta" onClick={onStartNewAnalysis}>
-          <Map size={20} strokeWidth={2.2} />
+          <img className="brand-hero-map-icon" src="/brand/icons/map.svg" alt="" />
           <span>{userId === LOCAL_DEMO_USER_ID ? 'Explorer un exemple' : 'Nouvelle analyse'}</span>
-          <ArrowRight size={18} />
+          <img className="brand-arrow-icon" src="/brand/icons/fleche.svg" alt="" />
         </button>
       </section>
 
@@ -137,7 +137,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             const item = QUICK_ACCESS_OPTIONS.find((option) => option.id === id)!;
             const Icon = item.icon;
             return <button key={id} className="quick-card" onClick={id === 'new-analysis' ? onStartNewAnalysis : () => item.view && onNavigate(item.view)}>
-              <div className={`quick-icon ${item.iconClass}`}><Icon size={22} /></div>
+              <div className={`quick-icon ${item.iconClass}`}>{item.iconAsset ? <img className="quick-brand-icon" src={item.iconAsset} alt="" /> : <Icon size={22} />}</div>
               <span className="quick-label">{userId === LOCAL_DEMO_USER_ID && id === 'new-analysis' ? 'Carte exemple' : item.label}</span>
             </button>;
           })}
@@ -148,7 +148,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <section className="quick-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-edit-title" onClick={(event) => event.stopPropagation()}>
           <header className="quick-edit-header">
             <div><h2 id="quick-edit-title">Personnaliser les accès rapides</h2><p>Choisissez les quatre raccourcis qui vous servent le plus.</p></div>
-            <button className="quick-edit-close" aria-label="Fermer" onClick={() => setIsEditingQuickAccess(false)}><X size={18} /></button>
+            <button className="quick-edit-close" aria-label="Fermer" onClick={() => setIsEditingQuickAccess(false)}><img className="brand-close-icon" src="/brand/icons/croix.svg" alt="" /></button>
           </header>
           <div className="quick-edit-options">
             {QUICK_ACCESS_OPTIONS.map((option) => {
@@ -156,7 +156,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               const Icon = option.icon;
               return <label key={option.id} className={`quick-edit-option ${selected ? 'selected' : ''}`}>
                 <input type="checkbox" checked={selected} disabled={!selected && draftQuickAccess.length >= 4} onChange={() => setDraftQuickAccess((current) => selected ? current.filter((id) => id !== option.id) : [...current, option.id])} />
-                <span className={`quick-icon ${option.iconClass}`}><Icon size={20} /></span>
+                <span className={`quick-icon ${option.iconClass}`}>{option.iconAsset ? <img className="quick-brand-icon" src={option.iconAsset} alt="" /> : <Icon size={20} />}</span>
                 <span className="quick-edit-copy"><strong>{option.label}</strong><small>{option.description}</small></span>
                 {selected && <Check size={17} className="quick-edit-check" />}
               </label>;
@@ -351,6 +351,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
           transform: translateY(0);
         }
 
+        .brand-hero-map-icon { display: block; width: 20px; height: 20px; object-fit: contain; }
+        .brand-arrow-icon { display: block; width: 16px; height: 16px; object-fit: contain; }
+        .brand-close-icon { display: block; width: 14px; height: 14px; object-fit: contain; }
+
         .hero-cta--small {
           font-size: 0.88rem;
           padding: 10px 22px;
@@ -451,6 +455,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           justify-content: center;
         }
 
+        .quick-brand-icon { display: block; width: 22px; height: 22px; object-fit: contain; }
+
         .quick-icon--map {
           background: var(--color-green-light);
           color: var(--color-primary);
@@ -460,12 +466,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
           color: #b8a200;
         }
         .quick-icon--notif {
-          background: #eef2ff;
-          color: #4f6aca;
+          background: var(--color-green-light);
+          color: var(--color-primary);
         }
         .quick-icon--profile {
-          background: #fdf2f8;
-          color: #b45281;
+          background: var(--color-green-subtle);
+          color: var(--color-primary);
         }
 
         .quick-label {

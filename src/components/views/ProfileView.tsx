@@ -537,7 +537,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         .profile-avatar-option > svg { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 1px 4px #17383018; }
         .profile-avatar-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
         .profile-avatar-option:hover, .profile-avatar-option.selected { border-color: #8bae91; background: #f1f7ef; }
-        .profile-avatar-option:focus-within { outline: 3px solid #9dc599; outline-offset: 2px; }
+        .profile-avatar-option:focus-within { outline: 3px solid #a7c399; outline-offset: 2px; }
         .profile-avatar-picker:disabled { opacity: .6; }
 
         .profile-identity h2 {
@@ -701,7 +701,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         }
 
         .save-profile:hover:not(:disabled) { background: var(--color-primary-light); transform: translateY(-1px); }
-        .save-profile:focus-visible { outline: 3px solid #9dc599; outline-offset: 2px; }
+        .save-profile:focus-visible { outline: 3px solid #a7c399; outline-offset: 2px; }
 
         @keyframes profile-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 

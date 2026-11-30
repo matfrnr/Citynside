@@ -1,6 +1,6 @@
 :root {
   /* ===================================================
-     PALETTE CITYNSIDE V1 — Charte graphique officielle
+     PALETTE CITYNSIDE V2 — Charte graphique officielle
      =================================================== */
 
   /* Couleur principale — Bleu-vert foncé (fiabilité & structure) */
@@ -10,9 +10,9 @@
   --color-primary-37: rgba(21, 58, 61, 0.37); /* opacité 37% pour fonds */
 
   /* Vert signature (dynamisme & équilibre) */
-  --color-green: #9dc599;
-  --color-green-hover: #8ab887;
-  --color-green-active: #78ab76;
+  --color-green: #a7c399;
+  --color-green-hover: #93b687;
+  --color-green-active: #7fa574;
   --color-green-light: #eef6ed;
   --color-green-subtle: #f5faf4;
 
@@ -38,7 +38,7 @@
   /* Bordures fines */
   --color-border: #dce8e0;
   --color-border-subtle: #eaf2ea;
-  --color-border-active: #9dc599;
+  --color-border-active: #a7c399;
 
   /* Statuts */
   --color-success: #2a7a52;
@@ -46,7 +46,7 @@
   --color-danger: #dc2626;
 
   /* ===================================================
-     TYPOGRAPHIES — Charte Citynside V1
+     TYPOGRAPHIES — Charte Citynside V2
      Fira Sans  : titres, sous-titres
      Poppins    : textes courants (Regular)
      =================================================== */
@@ -65,7 +65,7 @@
   --shadow-card: 0 4px 18px rgba(21, 58, 61, 0.06), 0 1px 3px rgba(21, 58, 61, 0.03);
   --shadow-hover: 0 8px 28px rgba(21, 58, 61, 0.10), 0 2px 6px rgba(21, 58, 61, 0.05);
   --shadow-cta-yellow: 0 6px 22px rgba(241, 232, 80, 0.40);
-  --shadow-cta-green: 0 6px 20px rgba(157, 197, 153, 0.40);
+  --shadow-cta-green: 0 6px 20px rgba(167, 195, 153, 0.40);
   --shadow-md: 0 6px 24px rgba(21, 58, 61, 0.08);
   --shadow-lg: 0 12px 40px rgba(21, 58, 61, 0.14);
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245.88 242.62">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #283d3f;
+      }
+    </style>
+  </defs>
+  <g id="Calque_1-2" data-name="Calque 1">
+    <path class="cls-1" d="M0,79.87l.43,141.49c.04,11.75,9.57,21.26,21.32,21.26h202.81c11.8,0,21.36-9.59,21.32-21.39l-.43-141.36c0-7.62-4.06-14.66-10.66-18.47L133.39,2.86c-6.6-3.81-14.73-3.81-21.32,0L10.66,61.4C4.06,65.21,0,72.25,0,79.87Z"/>
+  </g>
+</svg>

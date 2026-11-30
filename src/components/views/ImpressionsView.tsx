@@ -87,7 +87,10 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
 
       {/* Header matching Mockup 3 */}
       <div className="impressions-header">
-        <h1 className="impressions-title">Mes impressions terrain</h1>
+        <div className="impressions-title-row">
+          <img className="impressions-title-icon" src="/brand/icons/stats.svg" alt="" />
+          <h1 className="impressions-title">Mes impressions terrain</h1>
+        </div>
         <p className="impressions-subtitle">
           Partagez votre ressenti sur le quartier de <strong>{analysis.neighborhoodName || analysis.city}</strong>.
         </p>
@@ -315,7 +318,7 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
 
       <style>{`
         .impressions-readonly{min-width:0;margin:0;padding:0;border:0}.demo-impressions-note{padding:11px 14px;border-radius:8px;background:#f4f8f2;color:#46614e;font-size:.8rem}
-        /* ImpressionsView — Charte Citynside V1 */
+        /* ImpressionsView — Charte Citynside V2 */
         .impressions-view-container {
           max-width: 680px;
           margin: 0 auto;
@@ -345,6 +348,9 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
           text-align: center;
           margin-bottom: 4px;
         }
+
+        .impressions-title-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .impressions-title-icon { display: block; width: 28px; height: 28px; object-fit: contain; flex: 0 0 auto; }
 
         .impressions-title {
           font-size: 2.1rem;
@@ -499,7 +505,7 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
         .impression-textarea:focus {
           border-color: var(--color-green);
           background: #ffffff;
-          box-shadow: 0 0 0 3px rgba(157, 197, 153, 0.22);
+          box-shadow: 0 0 0 3px rgba(167, 195, 153, 0.22);
         }
 
         .chips-list {
@@ -529,13 +535,13 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
           color: var(--color-primary);
         }
 
-        /* Chip sélectionné — vert #9dc599 */
+        /* Chip sélectionné — vert #a7c399 */
         .tag-chip.selected {
           background: var(--color-green);
           color: var(--color-primary-dark);
           border-color: var(--color-green);
           font-weight: 700;
-          box-shadow: 0 2px 8px rgba(157, 197, 153, 0.35);
+          box-shadow: 0 2px 8px rgba(167, 195, 153, 0.35);
         }
 
         .check-chip {

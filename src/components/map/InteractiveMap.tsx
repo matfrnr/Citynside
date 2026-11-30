@@ -758,7 +758,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
 
         .map-reposition-trigger-btn:hover {
           background: #eef6ed;
-          border-color: #9dc599;
+          border-color: #a7c399;
           transform: translateY(-1px);
         }
 
@@ -777,7 +777,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
           align-items: center;
           gap: 12px;
           box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-          border: 1.5px solid #9dc599;
+          border: 1.5px solid #a7c399;
           animation: dropIn 0.2s ease-out;
         }
 
@@ -823,7 +823,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         }
 
         .interactive-map-wrapper.reposition-mode-active {
-          box-shadow: inset 0 0 0 3px #9dc599;
+          box-shadow: inset 0 0 0 3px #a7c399;
         }
 
         .interactive-map-wrapper.reposition-mode-active .map-inner-container {
