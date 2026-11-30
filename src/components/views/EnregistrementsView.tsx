@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Search, Building2, ArrowRight, Calendar, Star, Trash2, Pencil, History } from 'lucide-react';
 import type { NeighborhoodAnalysis } from '../../types';
+import { useDialogAccessibility } from '../../hooks/useDialogAccessibility';
 
 const ITEMS_PER_PAGE = 6;
 
@@ -36,6 +37,9 @@ export const EnregistrementsView: React.FC<EnregistrementsViewProps> = ({
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameName, setRenameName] = useState('');
   const [clearAllOpen, setClearAllOpen] = useState(false);
+  const deleteDialogRef = useDialogAccessibility(Boolean(deleteConfirmId), () => setDeleteConfirmId(null));
+  const clearAllDialogRef = useDialogAccessibility(clearAllOpen, () => setClearAllOpen(false));
+  const renameDialogRef = useDialogAccessibility(Boolean(renameId), () => setRenameId(null));
 
   const sourceAnalyses = activeTab === 'favorites'
     ? analyses.filter((item) => item.isFavorite)
@@ -93,6 +97,7 @@ export const EnregistrementsView: React.FC<EnregistrementsViewProps> = ({
           <Search size={16} className="s-icon" />
           <input
             type="text"
+            aria-label="Rechercher une analyse par adresse ou nom"
             placeholder="Rechercher par adresse ou nom..."
             value={filterQuery}
             onChange={(e) => setFilterQuery(e.target.value)}
@@ -160,6 +165,8 @@ export const EnregistrementsView: React.FC<EnregistrementsViewProps> = ({
                       className={`fav-btn ${item.isFavorite ? 'favorited' : ''}`}
                       onClick={() => onToggleFavorite(item.id)}
                       title={item.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+                      aria-label={`${item.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'} : ${item.neighborhoodName || item.address}`}
+                      aria-pressed={item.isFavorite}
                     >
                       <Star size={16} fill={item.isFavorite ? 'currentColor' : 'none'} />
                     </button> : <span className={`fav-btn ${item.isFavorite ? 'favorited' : ''}`} aria-label={item.isFavorite ? 'Favori d’exemple' : 'Exemple non favori'}><Star size={16} fill={item.isFavorite ? 'currentColor' : 'none'} /></span>}
@@ -220,13 +227,13 @@ export const EnregistrementsView: React.FC<EnregistrementsViewProps> = ({
 
       {/* Delete confirmation modal */}
       {deleteConfirmId && (
-        <div className="delete-modal-overlay" onClick={() => setDeleteConfirmId(null)}>
-          <div className="delete-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="delete-modal-overlay" role="presentation" onClick={() => setDeleteConfirmId(null)}>
+          <div ref={deleteDialogRef} data-accessible-dialog className="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-analysis-title" aria-describedby="delete-analysis-description" onClick={(e) => e.stopPropagation()}>
             <Trash2 size={28} className="delete-modal-icon" />
-            <h3>Supprimer cette analyse ?</h3>
-            <p>Cette action est irréversible. L'analyse sera définitivement supprimée de votre historique.</p>
+            <h3 id="delete-analysis-title">Supprimer cette analyse ?</h3>
+            <p id="delete-analysis-description">Cette action est irréversible. L'analyse sera définitivement supprimée de votre historique.</p>
             <div className="delete-modal-actions">
-              <button className="btn-cancel" onClick={() => setDeleteConfirmId(null)}>
+              <button className="btn-cancel" data-dialog-initial-focus onClick={() => setDeleteConfirmId(null)}>
                 Annuler
               </button>
               <button className="btn-confirm-delete" onClick={handleConfirmDelete}>
@@ -238,15 +245,15 @@ export const EnregistrementsView: React.FC<EnregistrementsViewProps> = ({
       )}
 
       {clearAllOpen && (
-        <div className="delete-modal-overlay" onClick={() => setClearAllOpen(false)}>
-          <div className="delete-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="delete-modal-overlay" role="presentation" onClick={() => setClearAllOpen(false)}>
+          <div ref={clearAllDialogRef} data-accessible-dialog className="delete-modal" role="dialog" aria-modal="true" aria-labelledby="clear-all-title" aria-describedby="clear-all-description" onClick={(e) => e.stopPropagation()}>
             <Trash2 size={28} className="delete-modal-icon" />
-            <h3>{activeTab === 'history' ? 'Tout supprimer de l’historique ?' : 'Effacer tous les favoris ?'}</h3>
-            <p>{activeTab === 'history'
+            <h3 id="clear-all-title">{activeTab === 'history' ? 'Tout supprimer de l’historique ?' : 'Effacer tous les favoris ?'}</h3>
+            <p id="clear-all-description">{activeTab === 'history'
               ? `${sourceAnalyses.length} analyse${sourceAnalyses.length > 1 ? 's seront supprimées' : ' sera supprimée'} définitivement.`
               : `${sourceAnalyses.length} favori${sourceAnalyses.length > 1 ? 's seront retirés' : ' sera retiré'} des favoris. Les analyses resteront dans l’historique.`}</p>
             <div className="delete-modal-actions">
-              <button className="btn-cancel" onClick={() => setClearAllOpen(false)}>Annuler</button>
+              <button className="btn-cancel" data-dialog-initial-focus onClick={() => setClearAllOpen(false)}>Annuler</button>
               <button className="btn-confirm-delete" onClick={() => { onClearAll(sourceAnalyses.map((item) => item.id), activeTab); setClearAllOpen(false); }}>Tout supprimer</button>
             </div>
           </div>
@@ -255,17 +262,19 @@ export const EnregistrementsView: React.FC<EnregistrementsViewProps> = ({
 
       {/* Rename modal */}
       {renameId && (
-        <div className="delete-modal-overlay" onClick={() => setRenameId(null)}>
-          <div className="delete-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="delete-modal-overlay" role="presentation" onClick={() => setRenameId(null)}>
+          <div ref={renameDialogRef} data-accessible-dialog className="delete-modal" role="dialog" aria-modal="true" aria-labelledby="rename-analysis-title" onClick={(e) => e.stopPropagation()}>
             <Pencil size={28} className="rename-modal-icon" />
-            <h3>Renommer l'analyse</h3>
+            <h3 id="rename-analysis-title">Renommer l'analyse</h3>
             <div className="rename-field">
+              <label className="sr-only" htmlFor="rename-analysis-input">Nom de l’analyse</label>
               <input
+                id="rename-analysis-input"
                 type="text"
                 value={renameName}
                 onChange={(e) => setRenameName(e.target.value)}
                 placeholder="Nom de l'analyse..."
-                autoFocus
+                data-dialog-initial-focus
                 onKeyDown={(e) => e.key === 'Enter' && handleConfirmRename()}
               />
             </div>

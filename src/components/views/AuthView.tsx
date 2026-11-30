@@ -21,6 +21,7 @@ import { useState, type FormEvent } from "react";
 import { mapSupabaseUser, supabase } from "../../services/supabase";
 import { claimNewAppSession, type ExclusiveSession } from "../../services/exclusiveSession";
 import { type AuthUser } from "../../types";
+import { useDialogAccessibility } from "../../hooks/useDialogAccessibility";
 
 interface AuthViewProps {
   onAuthenticated: (user: AuthUser, lock?: ExclusiveSession) => void;
@@ -47,6 +48,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
   const [forgotBusy, setForgotBusy] = useState(false);
   const [forgotSuccess, setForgotSuccess] = useState(false);
   const [forgotError, setForgotError] = useState("");
+  const forgotDialogRef = useDialogAccessibility(showForgotModal, () => setShowForgotModal(false));
 
   const updateField = (field: keyof AuthFields, value: string) => {
     setFields((current) => ({ ...current, [field]: value }));
@@ -414,11 +416,14 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
       {showForgotModal && (
         <div className="auth-modal-backdrop" onClick={() => setShowForgotModal(false)}>
           <div
+            ref={forgotDialogRef}
+            data-accessible-dialog
             className="auth-modal-content"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-labelledby="forgot-modal-title"
+            aria-describedby="forgot-modal-description"
           >
             <div className="auth-modal-header">
               <div className="auth-modal-title-wrap">
@@ -452,7 +457,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
               </div>
             ) : (
               <form onSubmit={handleForgotPassword} className="auth-modal-form">
-                <p className="auth-modal-desc">
+                <p id="forgot-modal-description" className="auth-modal-desc">
                   Saisissez l'adresse e-mail professionnelle liée à votre compte Citynside. Nous vous transmettrons un lien de réinitialisation sécurisé.
                 </p>
 
@@ -461,6 +466,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notice = ""
                   <div className="auth-input-container">
                     <Mail size={18} className="auth-input-icon" />
                     <input
+                      data-dialog-initial-focus
                       id="forgot-email"
                       type="email"
                       required

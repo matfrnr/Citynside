@@ -135,13 +135,13 @@ export function NeighborhoodAssistant({ analysis, userId }: { analysis: Neighbor
   };
 
   return <section className="neighborhood-assistant cyt-card">
-    <button className="neighborhood-assistant-toggle" type="button" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen}>
+    <button className="neighborhood-assistant-toggle" type="button" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} aria-controls={isOpen ? "neighborhood-assistant-panel" : undefined}>
       <span className="neighborhood-assistant-mark"><Sparkles size={18} /></span>
       <span className="neighborhood-assistant-toggle-copy"><strong>Assistant Citynside <em>Bêta</em></strong><small>Comprendre les résultats de cette analyse</small></span>
       <span className="neighborhood-assistant-toggle-action">{isOpen ? "Fermer" : "Poser une question"}</span>
       {isOpen ? <X size={18} /> : <Bot size={19} />}
     </button>
-    {isOpen && <div className="neighborhood-assistant-body">
+    {isOpen && <div id="neighborhood-assistant-panel" className="neighborhood-assistant-body">
       <p className="neighborhood-assistant-notice">L’IA reçoit les indicateurs et leurs résumés, sans adresse précise ni coordonnées. Vérifiez les réponses avant de les reprendre auprès d’un client.</p>
       {syncError && <p className="neighborhood-assistant-sync-error" role="status">{syncError}</p>}
       {!conversationLoaded && <div className="neighborhood-assistant-pending"><LoaderCircle size={16} className="neighborhood-assistant-spinner" /> Chargement de votre conversation…</div>}

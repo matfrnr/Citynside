@@ -16,6 +16,7 @@ import { needsProfileSetup } from "./services/profileSetup";
 import { ReportView } from "./components/views/ReportView";
 import { ReleaseNotesModal } from "./components/release/ReleaseNotesModal";
 import { clearReleaseNotesContinueState } from "./config/releaseNotes";
+import { useDialogAccessibility } from "./hooks/useDialogAccessibility";
 import { fetchUserProfile } from "./services/profile";
 import { DEFAULT_USER_PREFERENCES, fetchUserPreferences, loadUserPreferences, saveUserPreferences, type UserPreferences } from "./services/userPreferences";
 import { createNotification, fetchNotifications } from "./services/notifications";
@@ -51,6 +52,20 @@ const APP_VIEWS: AppView[] = [
   "home", "new-analysis", "client-dossiers", "impressions", "report", "enregistrements",
   "favoris", "comparison", "notifications", "personalisation", "profile",
 ];
+
+const APP_VIEW_LABELS: Record<AppView, string> = {
+  home: "Accueil",
+  "new-analysis": "Nouvelle analyse",
+  "client-dossiers": "Dossiers clients",
+  impressions: "Impressions terrain",
+  report: "Rapport",
+  enregistrements: "Historique",
+  favoris: "Favoris",
+  comparison: "Comparer deux quartiers",
+  notifications: "Notifications",
+  personalisation: "Personnalisation",
+  profile: "Profil",
+};
 
 const readViewFromUrl = (): AppView => {
   const requested = new URLSearchParams(window.location.search).get("view");
@@ -115,6 +130,7 @@ export const App: React.FC = () => {
   const [dataSyncError, setDataSyncError] = useState("");
   const [importantNotificationsSnapshot, setImportantNotificationsSnapshot] = useState({ userId: null as string | null, count: 0 });
   const [isDemoInfoOpen, setIsDemoInfoOpen] = useState(false);
+  const demoInfoDialogRef = useDialogAccessibility(isDemoInfoOpen, () => setIsDemoInfoOpen(false));
   const [isProfileSetupOpen, setIsProfileSetupOpen] = useState(false);
   const [userPreferences, setUserPreferences] = useState<UserPreferences>(DEFAULT_USER_PREFERENCES);
   const userPreferencesRevisionRef = useRef(0);
@@ -767,6 +783,7 @@ export const App: React.FC = () => {
 
   return (
     <div className={`cyt-app-layout${userPreferences.reduceMotion ? " reduce-motion" : ""}`}>
+      <a className="skip-to-content" href="#main-content">Aller au contenu principal</a>
       {/* Fixed Sidebar */}
       <Sidebar
         currentView={currentView}
@@ -787,8 +804,9 @@ export const App: React.FC = () => {
       />
 
       {/* Main Tablet Content Area */}
-      <main className="cyt-main-viewport">
+      <main id="main-content" className="cyt-main-viewport" tabIndex={-1} aria-label="Contenu principal">
         <div className="main-scroll-inner">
+          <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{APP_VIEW_LABELS[currentView]}</span>
           {dataSyncError && <div className="data-sync-error" role="alert"><span>{dataSyncError}</span><button type="button" onClick={() => setDataSyncError("")} aria-label="Fermer le message"><X size={17} /></button></div>}
           {authUser.id === LOCAL_DEMO_USER_ID && <button className="demo-warning-banner" type="button" onClick={() => setIsDemoInfoOpen(true)}>
             <AlertTriangle size={19} aria-hidden="true" />
@@ -919,12 +937,12 @@ export const App: React.FC = () => {
       </main>
 
       {isDemoInfoOpen && <div className="demo-info-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setIsDemoInfoOpen(false); }}>
-        <section className="demo-info-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-info-title">
+        <section ref={demoInfoDialogRef} data-accessible-dialog role="dialog" aria-modal="true" aria-labelledby="demo-info-title" aria-describedby="demo-info-copy" className="demo-info-dialog">
           <button className="demo-info-close" type="button" onClick={() => setIsDemoInfoOpen(false)} aria-label="Fermer"><X size={19} /></button>
           <span className="demo-info-icon"><AlertTriangle size={23} /></span>
           <p className="demo-info-eyebrow">MODE DÉCOUVERTE</p>
           <h2 id="demo-info-title">Vous utilisez un compte démo</h2>
-          <p className="demo-info-copy">Ce compte permet de découvrir Citynside en parcourant trois exemples de quartiers et leurs données, scores et rapports.</p>
+          <p id="demo-info-copy" className="demo-info-copy">Ce compte permet de découvrir Citynside en parcourant trois exemples de quartiers et leurs données, scores et rapports.</p>
           <div className="demo-info-limits"><strong>Les actions sont limitées</strong><ul><li>La recherche d’une nouvelle adresse est désactivée.</li><li>Le profil, les favoris et les impressions ne peuvent pas être modifiés.</li><li>Les données consultées dans la démo ne sont pas enregistrées.</li></ul></div>
           <button className="demo-info-confirm" type="button" onClick={() => setIsDemoInfoOpen(false)}>Continuer la découverte</button>
         </section>

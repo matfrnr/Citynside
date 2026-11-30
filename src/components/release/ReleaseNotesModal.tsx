@@ -3,6 +3,7 @@ import { ArrowRight, Megaphone, X } from "lucide-react";
 import { CURRENT_RELEASE_NOTES, releaseNotesContinueKey } from "../../config/releaseNotes";
 import { supabase } from "../../services/supabase";
 import { LOCAL_DEMO_USER_ID } from "../../types";
+import { useDialogAccessibility } from "../../hooks/useDialogAccessibility";
 
 interface ReleaseNotesModalProps {
   userId: string;
@@ -91,25 +92,20 @@ export const ReleaseNotesModal: React.FC<ReleaseNotesModalProps> = ({ userId }) 
     try { sessionStorage.setItem(continueKey, CURRENT_RELEASE_NOTES.version); } catch { /* Fermeture temporaire jusqu'au prochain rendu. */ }
     setIsOpen(false);
   }, [continueKey]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") continueUntilNextLogin();
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [isOpen, continueUntilNextLogin]);
+  const dialogRef = useDialogAccessibility(isOpen, continueUntilNextLogin);
 
   if (!hasReleaseNotes || !isOpen) return null;
 
   return (
     <div className="release-modal-backdrop" onClick={continueUntilNextLogin}>
       <section
+        ref={dialogRef}
+        data-accessible-dialog
         className="release-modal"
         role="dialog"
         aria-modal="true"
         aria-labelledby="release-modal-title"
+        aria-describedby="release-modal-intro"
         onClick={(event) => event.stopPropagation()}
       >
         <button className="release-modal-close" type="button" onClick={continueUntilNextLogin} aria-label="Fermer">
@@ -118,7 +114,7 @@ export const ReleaseNotesModal: React.FC<ReleaseNotesModalProps> = ({ userId }) 
         <div className="release-modal-icon"><Megaphone size={23} /></div>
         <p className="release-modal-eyebrow">Nouveautés · {CURRENT_RELEASE_NOTES.date}</p>
         <h2 id="release-modal-title">{CURRENT_RELEASE_NOTES.title}</h2>
-        <p className="release-modal-intro">{CURRENT_RELEASE_NOTES.introduction}</p>
+        <p id="release-modal-intro" className="release-modal-intro">{CURRENT_RELEASE_NOTES.introduction}</p>
 
         <ul className="release-modal-list">
           {releaseItems.map((item) => (

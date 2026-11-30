@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { MapPin, UserRound, X } from "lucide-react";
 import { saveUserProfile } from "../../services/profile";
+import { useDialogAccessibility } from "../../hooks/useDialogAccessibility";
 import type { AuthUser } from "../../types";
 
 interface ProfileSetupModalProps {
@@ -15,6 +16,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ user, onCo
   const [city, setCity] = useState(user.agencyCity || "");
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
+  const dialogRef = useDialogAccessibility(true, onDismiss);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -40,14 +42,14 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ user, onCo
 
   return (
     <div className="profile-setup-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onDismiss(); }}>
-      <section className="profile-setup-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-setup-title">
+      <section ref={dialogRef} data-accessible-dialog className="profile-setup-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-setup-title" aria-describedby="profile-setup-intro">
         <button type="button" className="profile-setup-close" onClick={onDismiss} aria-label="Compléter plus tard"><X size={18} /></button>
         <span className="profile-setup-icon"><UserRound size={22} /></span>
         <p className="profile-setup-eyebrow">VOTRE PROFIL</p>
         <h2 id="profile-setup-title">Bienvenue sur Citynside</h2>
-        <p className="profile-setup-intro">Pour personnaliser votre espace et vos rapports, indiquez votre nom et votre ville.</p>
+        <p id="profile-setup-intro" className="profile-setup-intro">Pour personnaliser votre espace et vos rapports, indiquez votre nom et votre ville.</p>
         <form onSubmit={handleSubmit}>
-          <label>Prénom<input autoComplete="given-name" required value={firstName} onChange={(event) => setFirstName(event.target.value)} /></label>
+          <label>Prénom<input data-dialog-initial-focus autoComplete="given-name" required value={firstName} onChange={(event) => setFirstName(event.target.value)} /></label>
           <label>Nom<input autoComplete="family-name" required value={lastName} onChange={(event) => setLastName(event.target.value)} /></label>
           <label className="profile-setup-city-label"><span><MapPin size={15} /> Ville (facultatif)</span><input autoComplete="address-level2" value={city} onChange={(event) => setCity(event.target.value)} placeholder="Grenoble" /></label>
           {error && <p className="profile-setup-error" role="alert">{error}</p>}

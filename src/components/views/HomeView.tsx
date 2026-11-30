@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { LOCAL_DEMO_USER_ID, type AppView, type NeighborhoodAnalysis } from '../../types';
 import { DEFAULT_QUICK_ACCESS, fetchHomeQuickAccess, getLocalHomeQuickAccess, saveHomeQuickAccess, type QuickAccessId } from '../../services/homeQuickAccess';
 import { supabase } from '../../services/supabase';
+import { useDialogAccessibility } from '../../hooks/useDialogAccessibility';
 
 const MAX_RECENT = 3;
 const QUICK_ACCESS_OPTIONS: { id: QuickAccessId; label: string; description: string; icon: LucideIcon; iconAsset?: string; iconClass: string; view?: AppView }[] = [
@@ -40,15 +41,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const [quickAccessSaveError, setQuickAccessSaveError] = useState('');
   const [isSavingQuickAccess, setIsSavingQuickAccess] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
-
-  useEffect(() => {
-    if (!isHelpOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsHelpOpen(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isHelpOpen]);
+  const quickEditDialogRef = useDialogAccessibility(isEditingQuickAccess, () => setIsEditingQuickAccess(false));
+  const helpDialogRef = useDialogAccessibility(isHelpOpen, () => setIsHelpOpen(false));
 
   useEffect(() => {
     let cancelled = false;
@@ -145,9 +139,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {isEditingQuickAccess && <div className="quick-edit-backdrop" onClick={() => setIsEditingQuickAccess(false)}>
-        <section className="quick-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-edit-title" onClick={(event) => event.stopPropagation()}>
+        <section ref={quickEditDialogRef} data-accessible-dialog className="quick-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-edit-title" aria-describedby="quick-edit-description" onClick={(event) => event.stopPropagation()}>
           <header className="quick-edit-header">
-            <div><h2 id="quick-edit-title">Personnaliser les accès rapides</h2><p>Choisissez les quatre raccourcis qui vous servent le plus.</p></div>
+            <div><h2 id="quick-edit-title">Personnaliser les accès rapides</h2><p id="quick-edit-description">Choisissez les quatre raccourcis qui vous servent le plus.</p></div>
             <button className="quick-edit-close" aria-label="Fermer" onClick={() => setIsEditingQuickAccess(false)}><img className="brand-close-icon" src="/brand/icons/croix.svg" alt="" /></button>
           </header>
           <div className="quick-edit-options">
@@ -253,9 +247,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </footer>
 
       {isHelpOpen && <div className="home-help-backdrop" onClick={() => setIsHelpOpen(false)}>
-        <section className="home-help-dialog" role="dialog" aria-modal="true" aria-labelledby="home-help-title" onClick={(event) => event.stopPropagation()}>
+        <section ref={helpDialogRef} data-accessible-dialog className="home-help-dialog" role="dialog" aria-modal="true" aria-labelledby="home-help-title" aria-describedby="home-help-description" onClick={(event) => event.stopPropagation()}>
           <header className="home-help-header">
-            <div><span className="home-help-icon"><CircleHelp size={20} /></span><div><h2 id="home-help-title">Comment utiliser Citynside ?</h2><p>Les réponses aux questions les plus fréquentes.</p></div></div>
+            <div><span className="home-help-icon"><CircleHelp size={20} /></span><div><h2 id="home-help-title">Comment utiliser Citynside ?</h2><p id="home-help-description">Les réponses aux questions les plus fréquentes.</p></div></div>
             <button type="button" className="home-help-close" aria-label="Fermer l’aide" onClick={() => setIsHelpOpen(false)}><X size={19} /></button>
           </header>
           <div className="home-help-content">

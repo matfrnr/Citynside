@@ -97,7 +97,9 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
       </div>
 
       {isDemo && <p className="demo-impressions-note">Compte découverte : ces observations sont consultables en lecture seule.</p>}
-      <fieldset className="impressions-readonly" disabled={isDemo}><div className="impressions-sections-list">
+      <fieldset className="impressions-readonly" disabled={isDemo}>
+        <legend className="sr-only">Impressions terrain du quartier</legend>
+        <div className="impressions-sections-list">
         {/* SECTION 1: Sécurité & tranquillité */}
         <div className="section-group">
           <div className="section-title-badge">
@@ -108,9 +110,10 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
           <div className="cyt-card impression-card">
             {/* Atmosphère générale slider */}
             <div className="field-block">
-              <label className="field-label">ATMOSPHÈRE GÉNÉRALE</label>
+              <label className="field-label" htmlFor="impression-atmosphere">ATMOSPHÈRE GÉNÉRALE</label>
               <div className="slider-wrapper">
                 <input
+                  id="impression-atmosphere"
                   type="range"
                   min="0"
                   max="100"
@@ -132,10 +135,11 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
                 <span className="toggle-title">Éclairage nocturne correct</span>
                 <p className="toggle-help">le quartier est-il bien éclairé la nuit ?</p>
               </div>
-              <div className="segmented-switch">
+              <div className="segmented-switch" role="group" aria-label="Éclairage nocturne correct">
                 <button
                   type="button"
                   className={`switch-option ${impressions.nightLighting ? 'active' : ''}`}
+                  aria-pressed={impressions.nightLighting}
                   onClick={() => setImpressions({ ...impressions, nightLighting: true })}
                 >
                   Oui
@@ -143,6 +147,7 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
                 <button
                   type="button"
                   className={`switch-option ${!impressions.nightLighting ? 'active' : ''}`}
+                  aria-pressed={!impressions.nightLighting}
                   onClick={() => setImpressions({ ...impressions, nightLighting: false })}
                 >
                   Non
@@ -152,8 +157,9 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
 
             {/* Observations */}
             <div className="field-block">
-              <label className="field-label">Observations</label>
+              <label className="field-label" htmlFor="impression-security-observations">Observations</label>
               <textarea
+                id="impression-security-observations"
                 className="impression-textarea"
                 rows={3}
                 placeholder="Ex: Beaucoup de passage le soir, peu de nuisances sonores..."
@@ -176,9 +182,10 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
           <div className="cyt-card impression-card">
             {/* Facilité de déplacement slider */}
             <div className="field-block">
-              <label className="field-label">FACILITÉ DE DÉPLACEMENT</label>
+              <label className="field-label" htmlFor="impression-mobility-ease">FACILITÉ DE DÉPLACEMENT</label>
               <div className="slider-wrapper">
                 <input
+                  id="impression-mobility-ease"
                   type="range"
                   min="0"
                   max="100"
@@ -197,7 +204,7 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
             {/* Moyens de transport observés avec icônes de la maquette */}
             <div className="field-block">
               <label className="field-label">Moyens de transport observés</label>
-              <div className="chips-list">
+              <div className="chips-list" role="group" aria-label="Moyens de transport observés">
                 {transportOptions.map((opt) => {
                   const IconComp = opt.icon;
                   const isSelected = impressions.observedTransports.includes(opt.label);
@@ -206,6 +213,7 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
                       key={opt.label}
                       type="button"
                       className={`tag-chip ${isSelected ? 'selected' : ''}`}
+                      aria-pressed={isSelected}
                       onClick={() => toggleTransport(opt.label)}
                     >
                       <IconComp size={15} />
@@ -223,10 +231,11 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
                 <span className="toggle-title">Accessible PMR</span>
                 <p className="toggle-help">Trottoirs larges, rampes, etc.</p>
               </div>
-              <div className="segmented-switch">
+              <div className="segmented-switch" role="group" aria-label="Accessible aux personnes à mobilité réduite">
                 <button
                   type="button"
                   className={`switch-option ${impressions.pmrAccessible ? 'active' : ''}`}
+                  aria-pressed={impressions.pmrAccessible}
                   onClick={() => setImpressions({ ...impressions, pmrAccessible: true })}
                 >
                   Oui
@@ -234,6 +243,7 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
                 <button
                   type="button"
                   className={`switch-option ${!impressions.pmrAccessible ? 'active' : ''}`}
+                  aria-pressed={!impressions.pmrAccessible}
                   onClick={() => setImpressions({ ...impressions, pmrAccessible: false })}
                 >
                   Non
@@ -253,9 +263,10 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
           <div className="cyt-card impression-card">
             {/* Dynamisme du quartier */}
             <div className="field-block">
-              <label className="field-label">DYNAMISME DU QUARTIER</label>
+              <label className="field-label" htmlFor="impression-neighborhood-dynamic">DYNAMISME DU QUARTIER</label>
               <div className="slider-wrapper">
                 <input
+                  id="impression-neighborhood-dynamic"
                   type="range"
                   min="0"
                   max="100"
@@ -274,7 +285,7 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
             {/* Sélecteur d'ambiance */}
             <div className="field-block">
               <label className="field-label">Sélecteur d'ambiance</label>
-              <div className="chips-list">
+              <div className="chips-list" role="group" aria-label="Sélecteur d’ambiance">
                 {ambianceOptions.map((opt) => {
                   const isSelected = impressions.ambianceTags.includes(opt);
                   return (
@@ -282,6 +293,7 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
                       key={opt}
                       type="button"
                       className={`tag-chip ${isSelected ? 'selected' : ''}`}
+                      aria-pressed={isSelected}
                       onClick={() => toggleAmbiance(opt)}
                     >
                       <span>{opt}</span>
@@ -293,8 +305,9 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
 
             {/* Impression générale */}
             <div className="field-block">
-              <label className="field-label">Impression générale</label>
+              <label className="field-label" htmlFor="impression-general-notes">Impression générale</label>
               <textarea
+                id="impression-general-notes"
                 className="impression-textarea"
                 rows={2}
                 placeholder="Ressenti global à transmettre au client..."
@@ -306,7 +319,8 @@ export const ImpressionsView: React.FC<ImpressionsViewProps> = ({
             </div>
           </div>
         </div>
-      </div></fieldset>
+        </div>
+      </fieldset>
 
       {/* Submit button */}
       {!isDemo && <div className="impressions-footer-action">

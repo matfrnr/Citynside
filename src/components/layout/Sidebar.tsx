@@ -119,11 +119,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside className={`cyt-sidebar ${isCollapsed ? "is-collapsed" : ""}`}>
       {/* En-tête : Logo + Marque + Bouton replier */}
       <div className="sidebar-header-row">
-        <div
+        <button
+          type="button"
           className="sidebar-brand-block"
           onClick={() => onNavigate("home")}
-          role="button"
-          tabIndex={0}
+          aria-label="Citynside, accueil"
           title={isCollapsed ? "Citynside — Accueil" : undefined}
         >
           <div className="brand-logo-container">
@@ -138,7 +138,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="brand-logo-img brand-lockup"
             />
           </div>
-        </div>
+        </button>
 
         {isCollapsed && <div className="collapsed-header-divider" aria-hidden="true" />}
 
@@ -208,6 +208,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className={`sidebar-nav-btn ${isActive ? "active" : ""}`}
               onClick={() => onNavigate(item.id)}
               title={itemTitle}
+              aria-label={isCollapsed && !isMobileLayout ? itemTitle : undefined}
               aria-current={isActive ? "page" : undefined}
             >
               <div className="nav-icon-wrapper">

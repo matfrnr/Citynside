@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FC, type FormEvent } fr
 import { FileText, FolderOpen, Mail, MapPin, Phone, Plus, Save, Trash2, UserRound, X } from "lucide-react";
 import type { NeighborhoodAnalysis } from "../../types";
 import { deleteClientDossier, fetchClientDossiers, saveClientDossier, type ClientDossier, type ClientDossierInput } from "../../services/clientDossiers";
+import { useDialogAccessibility } from "../../hooks/useDialogAccessibility";
 
 interface ClientDossiersViewProps {
   userId: string;
@@ -31,6 +32,9 @@ export const ClientDossiersView: FC<ClientDossiersViewProps> = ({ userId, isDemo
   const [deleteCandidate, setDeleteCandidate] = useState<ClientDossier | null>(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const deleteDialogRef = useDialogAccessibility(Boolean(deleteCandidate), () => {
+    if (!deleteBusy) setDeleteCandidate(null);
+  });
   const [errorState, setErrorState] = useState({ userId, message: "" });
   const error = errorState.userId === userId ? errorState.message : "";
   const loading = loadedUserId !== userId;
@@ -202,10 +206,10 @@ export const ClientDossiersView: FC<ClientDossiersViewProps> = ({ userId, isDemo
     </section>
 
     {deleteCandidate && <div className="client-dossier-delete-overlay" onClick={() => { if (!deleteBusy) setDeleteCandidate(null); }}>
-      <section className="client-dossier-delete-modal" role="dialog" aria-modal="true" aria-labelledby="client-dossier-delete-title" onClick={(event) => event.stopPropagation()}>
+      <section ref={deleteDialogRef} data-accessible-dialog className="client-dossier-delete-modal" role="dialog" aria-modal="true" aria-labelledby="client-dossier-delete-title" aria-describedby="client-dossier-delete-description" onClick={(event) => event.stopPropagation()}>
         <span className="client-dossier-delete-icon"><Trash2 size={24} aria-hidden="true" /></span>
         <h2 id="client-dossier-delete-title">Supprimer ce dossier ?</h2>
-        <p>Le dossier de <strong>{deleteCandidate.clientName}</strong> et ses notes seront supprimés. Les analyses associées resteront disponibles.</p>
+        <p id="client-dossier-delete-description">Le dossier de <strong>{deleteCandidate.clientName}</strong> et ses notes seront supprimés. Les analyses associées resteront disponibles.</p>
         {deleteError && <p className="client-dossier-delete-error" role="alert">{deleteError}</p>}
         <div className="client-dossier-delete-actions">
           <button type="button" className="client-dossier-delete-cancel" autoFocus disabled={deleteBusy} onClick={() => setDeleteCandidate(null)}>Annuler</button>

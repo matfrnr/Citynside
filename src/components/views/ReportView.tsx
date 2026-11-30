@@ -321,10 +321,10 @@ export const ReportView: React.FC<ReportViewProps> = ({
   return (
     <div className="report-view-wrapper">
       {!isDemo && <div className="report-options no-print">
-        <button type="button" className="btn-outline" onClick={() => setShowReportOptions((open) => !open)} aria-expanded={showReportOptions}>
+        <button type="button" className="btn-outline" onClick={() => setShowReportOptions((open) => !open)} aria-expanded={showReportOptions} aria-controls={showReportOptions ? "report-options-panel" : undefined}>
           Personnaliser le rapport
         </button>
-        {showReportOptions && <div className="report-options-panel">
+        {showReportOptions && <div id="report-options-panel" className="report-options-panel">
           <strong>Sections à inclure</strong>
           <label><input type="checkbox" disabled={!customizationLoaded} checked={includedSections.scores} onChange={(e) => updateCustomization({ includedSections: { ...includedSections, scores: e.target.checked } })} /> Scores par catégorie</label>
           <label><input type="checkbox" disabled={!customizationLoaded} checked={includedSections.sources} onChange={(e) => updateCustomization({ includedSections: { ...includedSections, sources: e.target.checked } })} /> Transparence & méthodologie</label>

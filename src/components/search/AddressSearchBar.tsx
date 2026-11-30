@@ -278,6 +278,8 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
             ref={inputRef}
             type="text"
             className="search-input"
+            aria-label={readOnly ? "Adresse de démonstration" : "Rechercher une adresse"}
+            aria-busy={isSearching}
             value={query}
             readOnly={readOnly}
             aria-readonly={readOnly}
@@ -346,7 +348,7 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
 
       {/* Message de statut / retour géolocalisation non intrusif */}
       {geoFeedback && (
-        <div className={`geo-feedback-banner ${geoFeedback.type}`}>
+        <div className={`geo-feedback-banner ${geoFeedback.type}`} role={geoFeedback.type === 'error' ? 'alert' : 'status'} aria-live={geoFeedback.type === 'error' ? 'assertive' : 'polite'} aria-atomic="true">
           <div className="geo-feedback-content">
             {geoFeedback.type === 'error' ? (
               <AlertCircle size={15} className="geo-icon" />
@@ -367,6 +369,9 @@ export const AddressSearchBar: React.FC<AddressSearchBarProps> = ({
       )}
 
       {/* Autocomplete Dropdown */}
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {isSearching ? 'Recherche d’adresses en cours.' : isOpen && suggestions.length === 0 ? 'Aucune adresse trouvée.' : isOpen ? `${suggestions.length} adresses trouvées.` : ''}
+      </span>
       {!isLoading && isOpen && query.trim().length >= 3 && (
         <div className="autocomplete-dropdown">
           <div className="dropdown-header">{isSearching ? 'Recherche d’adresse…' : 'Adresses correspondantes'}</div>

@@ -24,6 +24,7 @@ import React, { useState } from "react";
 import type { CategoryScore, POI, ScoreFactor } from "../../types";
 import type { DefaultScoreProfile, DistanceUnit } from "../../services/userPreferences";
 import { formatDistanceText } from "../../services/distanceFormat";
+import { useDialogAccessibility } from "../../hooks/useDialogAccessibility";
 
 const getVisiblePositiveFactors = (category: CategoryScore): ScoreFactor[] =>
   (category.positiveFactors || []).filter(
@@ -58,6 +59,7 @@ export const ScoresList: React.FC<ScoresListProps> = ({
   );
   const [showProfileInfo, setShowProfileInfo] = useState(false);
   const [showProfileOptions, setShowProfileOptions] = useState(false);
+  const methodologyDialogRef = useDialogAccessibility(showProfileInfo, () => setShowProfileInfo(false));
   const [scoreProfile, setScoreProfile] = useState<string | null>(defaultScoreProfile === "none" ? null : defaultScoreProfile);
   const scoreProfiles: { id: string; label: string; weights: Record<string, number> }[] = [
     { id: "family", label: "Famille", weights: { ecoles: 3.5, sante: 2.5, espaces_verts: 2., tranquillite: 1, loisirs: 0.5, commerces: 0.5, transports: 0, pmr: 0 } },
@@ -211,20 +213,20 @@ export const ScoresList: React.FC<ScoresListProps> = ({
       </section>
 
       {showProfileInfo && (
-        <div className="methodology-modal-overlay" role="dialog" aria-modal="true" aria-label="Explication des profils indicatifs" onClick={() => setShowProfileInfo(false)}>
+        <div ref={methodologyDialogRef} data-accessible-dialog className="methodology-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="methodology-modal-title" aria-describedby="methodology-modal-description" onClick={() => setShowProfileInfo(false)}>
           <div className="methodology-modal" onClick={(event) => event.stopPropagation()}>
             <div className="modal-header">
               <div className="modal-title-wrap">
                 <span className="modal-cat-icon"><Info size={18} /></span>
                 <div>
-                  <h4 className="modal-title">Profils indicatifs</h4>
+                  <h4 id="methodology-modal-title" className="modal-title">Profils indicatifs</h4>
                   <span className="modal-score-sub">Une lecture adaptée à votre projet</span>
                 </div>
               </div>
               <button className="modal-close-btn" onClick={() => setShowProfileInfo(false)} aria-label="Fermer">×</button>
             </div>
             <div className="modal-body">
-              <p className="section-text">La note globale est la moyenne simple des 10 catégories. Les profils appliquent ensuite des coefficients différents pour montrer ce qui compte le plus selon votre situation. Ils servent de repère et ne remplacent pas la note globale.</p>
+              <p id="methodology-modal-description" className="section-text">La note globale est la moyenne simple des 10 catégories. Les profils appliquent ensuite des coefficients différents pour montrer ce qui compte le plus selon votre situation. Ils servent de repère et ne remplacent pas la note globale.</p>
               <div className="modal-section">
                 <h5 className="section-label">Pondérations</h5>
                 <ul className="modal-factor-list">
