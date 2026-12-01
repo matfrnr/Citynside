@@ -451,20 +451,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         .quick-brand-icon { display: block; width: 22px; height: 22px; object-fit: contain; }
 
-        .quick-icon--map {
-          background: var(--color-green-light);
-          color: var(--color-primary);
-        }
-        .quick-icon--fav {
-          background: var(--color-yellow-light);
-          color: #b8a200;
-        }
-        .quick-icon--notif {
-          background: var(--color-green-light);
-          color: var(--color-primary);
-        }
+        .quick-icon--map,
+        .quick-icon--fav,
+        .quick-icon--notif,
         .quick-icon--profile {
-          background: var(--color-green-subtle);
+          background: transparent;
           color: var(--color-primary);
         }
 
